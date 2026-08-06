@@ -9,6 +9,7 @@ app.use(cors(
     methods: ["GET", "POST", "PUT", "DELETE"],
   }
 ));
+
 app.use(express.json());
 
 let products = [
