@@ -1,17 +1,7 @@
 import express from "express";
-import cors from "cors";
-
 const app = express();
 
-app.use(cors(
-  {
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-  }
-));
-
 app.use(express.json());
-
 let products = [
   {
     id: 1,
@@ -23,7 +13,7 @@ let products = [
   {
     id: 2,
     name: "RTX 3060",
-    price: 93000, 
+    price: 93000,
     imageUrl:
       "https://static.webx.pk/files/2603/Images/14-czone.com.pk-1540-12831-250122082031-2603-2261410-231124021614482.jpg",
     desc: "A powerful graphics card from nvidia.",
@@ -40,10 +30,17 @@ app.post("/products", (req, res) => {
   res.status(201).json(newProduct);
 });
 
+
+app.delete("/products/:id", (req, res) => {
+  const { id } = req.params;
+  products = products.filter((product) => product.id !== parseInt(id));
+  res.status(204).send();
+});
+
+
 app.put("/products/:id", (req, res) => {
   const { id } = req.params;
   const updatedProduct = req.body;
-
   const index = products.findIndex((product) => product.id === parseInt(id));
   if (index !== -1) {
     products[index] = { ...products[index], ...updatedProduct };
@@ -51,12 +48,6 @@ app.put("/products/:id", (req, res) => {
   } else {
     res.status(404).json({ message: "Product not found" });
   }
-});
-
-app.delete("/products/:id", (req, res) => {
-  const { id } = req.params;
-  products = products.filter((product) => product.id !== parseInt(id));
-  res.status(204).send();
 });
 
 app.listen(5050, () => {

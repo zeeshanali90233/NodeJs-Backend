@@ -7,7 +7,7 @@ const getProductsController = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Error fetching products" });
   }
-};
+};  
 
 const saveProductController = async (req, res) => {
   try {

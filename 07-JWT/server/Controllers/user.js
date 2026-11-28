@@ -1,6 +1,6 @@
 import { signJWT } from "../Utils/jwt.js";
 import User from "../Models/user.js";
-import { hashPassword } from "../Utils/bcrypt.js";
+import { hashPassword,comparePassword } from "../Utils/bcrypt.js";
 
 export const loginUser = async (req, res) => {
   try {
@@ -31,7 +31,6 @@ export const createUser = async (req, res) => {
     await newUser.save();
     res.status(201).json({ message: "User created successfully" });
   } catch (err) {
-    console.error(err);
     res.status(500).json({ error: "Internal Server Error" });
   }
 };

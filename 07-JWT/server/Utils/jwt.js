@@ -1,4 +1,7 @@
 import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 export const signJWT = (payload) => {
   try {
@@ -7,7 +10,7 @@ export const signJWT = (payload) => {
     });
     return token;
   } catch (error) {
-    throw new Error("Error signing JWT");
+    console.log("Error signing JWT");
   }
 };
 
@@ -16,6 +19,6 @@ export const verifyJWT = (token) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     return decoded;
   } catch (error) {
-    throw new Error("Error verifying JWT");
+    return false;
   }
 };

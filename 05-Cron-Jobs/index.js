@@ -14,6 +14,7 @@ cron.schedule("*/5 * * * * *", () => {
 // 1. Every minute
 cron.schedule("* * * * *", () => {
   console.log("Task runs every minute");
+
 });
 
 // 2. Every hour at minute 0
@@ -58,6 +59,11 @@ cron.schedule("*/10 * * * * *", () => {
 
 // 10. Every 5th, 10th, and 15th day of the month at noon
 cron.schedule("0 12 5,10,15 * *", () => {
+  console.log("Task runs on the 5th, 10th, and 15th of the month at noon");
+});
+
+// 11. Every 19th of Month , 6 pm 
+cron.schedule("0 18 19 * *", () => {
   console.log("Task runs on the 5th, 10th, and 15th of the month at noon");
 });
 

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const URLSchema = mongoose.Schema({
+const URLSchema =new mongoose.Schema({
   shortId: {
     type: String,
     required: true,

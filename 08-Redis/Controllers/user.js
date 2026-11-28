@@ -1,5 +1,5 @@
 import { signJWT, verifyJWT } from "../Utils/jwt.js";
-import { connectRedis, getCache, setCache } from "../Utils/redis.js";
+import { getCache, setCache } from "../Utils/redis.js";
 
 export const loginUser = (req, res) => {
   try {
@@ -9,6 +9,7 @@ export const loginUser = (req, res) => {
 
     res.status(200).json({ token });
   } catch (err) {
+    console.log(err)
     res.status(500).json({ error: "Internal Server Error" });
   }
 };

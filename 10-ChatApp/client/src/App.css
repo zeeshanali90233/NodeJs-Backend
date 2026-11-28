@@ -141,3 +141,48 @@ html, body, #root {
 .chat-input-form button:hover {
   background: #2563eb;
 }
+.chat-file-input {
+  display: none;
+}
+.attach-btn {
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  color: #4f8cff;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.attach-btn:hover {
+  background: #eef4ff;
+  border-color: #4f8cff;
+}
+.chat-media-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+.chat-media {
+  max-width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+.chat-image {
+  max-height: 220px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.06);
+}
+.chat-video {
+  max-height: 240px;
+  width: 100%;
+  background: #000;
+}
+.chat-media-caption {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.chat-message.own .chat-media-caption {
+  color: rgba(255, 255, 255, 0.9);
+}

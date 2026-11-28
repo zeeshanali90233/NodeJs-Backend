@@ -8,12 +8,9 @@ const io = new Server(server, {
   cors: {
     origin: "http://localhost:5173",
     methods: ["GET", "POST"],
-    credentials: true
-  }
-});
-
-app.get("/", (req, res) => {
-  res.send("<h1>Hello from Realtime Socket Chat Server</h1>");
+    credentials: true,
+  },
+  maxHttpBufferSize: 1e7,
 });
 
 io.on("connection", (socket) => {
@@ -26,13 +23,11 @@ io.on("connection", (socket) => {
     socket.leave(roomId);
   });
 
-//   Broadcast to room 
-  socket.on("send", (message) => {
-    console.log(message)
-    socket.to(message.room).emit("message", message);
+  socket.on("send", (packet) => {
+    io.to(packet.room).emit("message", packet);
   });
 });
 
 server.listen(5050, () => {
-  console.log("listening on *:5050");
+  console.log("Server is running at PORT 5050");
 });
